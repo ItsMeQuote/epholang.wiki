@@ -118,7 +118,7 @@ Contains the Rust source code of the Epholang implementation.
 
 The current implementation is contained in:
 
-- [`main.rs`](https://github.com/ItsMeQuote/epholang/tree/main/src/main.rs] — the interpreter and its associated implementation.
+- [`main.rs`](https://github.com/ItsMeQuote/epholang/tree/main/src/main.rs) — the interpreter and its associated implementation.
 
 The project currently uses a single Rust source file rather than a multi-file module structure.
 
