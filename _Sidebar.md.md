@@ -4,42 +4,42 @@
 - [[Home]]
 - [[Introduction]]
 - [[Installation]]
-- [[Hello-World]]
-- [[Project-Structure]]
+- [[Hello World]]
+- [[Project Structure]]
 
 ## Language Reference
-- [[Syntax-Overview]]
-- [[Variables-and-Types]]
+- [[Syntax Overview]]
+- [[Variables and Types]]
 - [[Operators]]
 - [[Expressions]]
 - [[Functions]]
-- [[Control-Flow]]
+- [[Control Flow]]
 - [[Lists]]
-- [[Strings-and-Interpolation]]
-- [[Built-in-Functions]]
-- [[Type-System]]
-- [[Static-Checking]]
+- [[Strings and Interpolation]]
+- [[Built in Functions]]
+- [[Type System]]
+- [[Static Checking]]
 
 ## Tools
-- [[CLI-Reference]]
-- [[VS-Code-Extension]]
-- [[Error-Messages]]
+- [[CLI Reference]]
+- [[VS Code Extension]]
+- [[Error Messages]]
 
 ## Internals
 - [[Architecture]]
 - [[Lexer]]
 - [[Parser]]
-- [[Abstract-Syntax-Tree]]
-- [[Static-Checker]]
+- [[Abstract Syntax Tree]]
+- [[Static Checker]]
 - [[Interpreter]]
-- [[Runtime-Values]]
+- [[Runtime Values]]
 
 ## Development
-- [[Building-from-Source]]
-- [[Running-Tests]]
+- [[Building from Source]]
+- [[Running Tests]]
 - [[CI]]
 - [[Contributing]]
-- [[Release-Process]]
+- [[Release Process]]
 
 ---
 
