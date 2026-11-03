@@ -424,7 +424,7 @@ These limitations describe the current implementation and may change in future r
 For more detailed explanations, see:
 
 - [[Variables and Types]]
-- [[Expressions and Operators]]
+- [[Operators]]
 - [[Functions]]
 - [[Control Flow]]
 - [[Lists]]
