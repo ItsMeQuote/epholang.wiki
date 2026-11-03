@@ -1,5 +1,3 @@
-# Epholang Wiki
-
 Welcome to the official documentation of **Epholang**!
 
 Epholang is an experimental programming language focused on explicitness, readability, and strict static checking.
