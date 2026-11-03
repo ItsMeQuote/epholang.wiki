@@ -1,5 +1,3 @@
-# Introduction
-
 ## What Is Epholang?
 
 Epholang is an experimental programming language designed around explicit syntax, strict static checking, and predictable behavior.
