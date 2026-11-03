@@ -91,7 +91,7 @@ Contains integrations for code editors.
 
 The extension currently provides syntax highlighting and basic editing support.
 
-### `examples/`
+### [`examples/`](https://github.com/ItsMeQuote/epholang/tree/main/examples)
 
 Contains example Epholang programs.
 
@@ -112,7 +112,7 @@ Currently, this directory contains the Epholang logo:
 
 - [`epholang_logo.png`](https://github.com/ItsMeQuote/epholang/tree/main/images/epholang_logo.png)
 
-### [`src/`](https://github.com/ItsMeQuote/epholang/tree/main/src]
+### [`src/`](https://github.com/ItsMeQuote/epholang/tree/main/src)
 
 Contains the Rust source code of the Epholang implementation.
 
