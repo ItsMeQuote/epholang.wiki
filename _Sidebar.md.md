@@ -1,7 +1,4 @@
-
-# Epholang
-
-**Documentation**
+# Navigaton
 
 ## Getting Started
 - [[Home]]
