@@ -392,4 +392,4 @@ Epholang is open source and distributed under the MIT License.
 
 ---
 
-**Next step: [[Installation]]**
+**Next page: [[Installation]]**
