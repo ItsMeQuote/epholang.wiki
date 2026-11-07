@@ -1,7 +1,10 @@
-# Navigaton
+# Navigation
+
+**Epholang 0.2.0 Alpha**
+
+[[Home]]
 
 ## Getting Started
-- [[Home]]
 - [[Introduction]]
 - [[Installation]]
 - [[Hello World]]
@@ -16,16 +19,21 @@
 - [[Control Flow]]
 - [[Lists]]
 - [[Strings and Interpolation]]
-- [[Built in Functions]]
 - [[Type System]]
 - [[Static Checking]]
 
-## Tools
+## Standard Library
+- [[Built-in Functions]]
+- [[Strings Module]]
+- [[Math Module]]
+- [[Types Module]]
+
+## Tools and Editor Support
 - [[CLI Reference]]
 - [[VS Code Extension]]
 - [[Error Messages]]
 
-## Internals
+## Language Internals
 - [[Architecture]]
 - [[Lexer]]
 - [[Parser]]
@@ -43,4 +51,9 @@
 
 ---
 
-[GitHub Repository](https://github.com/ItsMeQuote/epholang)
+### Project
+- [GitHub Repository](https://github.com/ItsMeQuote/epholang)
+- [Releases](https://github.com/ItsMeQuote/epholang/releases)
+- [Changelog](https://github.com/ItsMeQuote/epholang/blob/main/CHANGELOG.md)
+- [Roadmap](https://github.com/ItsMeQuote/epholang/blob/main/ROADMAP.md)
+- [Report an Issue](https://github.com/ItsMeQuote/epholang/issues)
