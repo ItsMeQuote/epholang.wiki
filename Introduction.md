@@ -1,120 +1,395 @@
+Welcome to **Epholang**, an experimental programming language designed around three core principles: **explicitness, readability, and strict static checking**.
+
+Epholang explores a simple idea: what if a programming language prioritized clear rules, predictable behavior, and explicit decisions over convenience and established conventions?
+
+The language is designed by [ItsMeQuote](https://github.com/ItsMeQuote) and implemented in Rust with AI assistance.
+
+**Current version:** [Epholang Alpha (0.2.0)](https://github.com/ItsMeQuote/epholang/releases/tag/0.2.0)
+
+---
+
 ## What Is Epholang?
 
-Epholang is an experimental programming language designed around explicit syntax, strict static checking, and predictable behavior.
+Epholang is a statically checked, interpreted programming language.
 
-The project does not pursue a specific industry, programming paradigm, or particular use case. It is an independently developed language whose design reflects the author's personal preferences and ideas about programming languages.
+Programs are analyzed before execution to detect problems such as incompatible types, unused variables, and missing return statements.
 
-Epholang takes inspiration from several existing languages, including Go, Rust, and Python, while also incorporating its own design decisions.
+Unlike languages that allow implicit conversions or silently accept certain mistakes, Epholang deliberately enforces stricter rules.
 
-The name *Epholang* does not have a particular meaning. It was chosen simply as the name of the project.
+Its main features include:
 
-## Background
+- **Explicit variable declarations** with required type annotations.
+- **Static type checking** before program execution.
+- **Typed functions** with explicit parameters and return values.
+- **Conditional statements and loops** for controlling program flow.
+- **Typed lists** with 1-based indexing.
+- **String interpolation** using `#{...}`.
+- **Standard modules** for strings, mathematics, and type conversions.
+- **Structured error diagnostics** for syntax, static, and runtime errors.
+- **Command-line tools** for running, checking, and inspecting programs.
 
-Epholang began as an attempt to create a programming language that better matched its author's preferences.
+Epholang currently uses a **tree-walking interpreter**. A native compiler is being considered for future development.
 
-Go was one of the languages considered, but it did not fully meet those preferences. Rather than settling on an existing language, the author decided to develop a language of their own.
+## Design Philosophy
 
-Development began around October 15, 2026. A Russian-language Telegram channel was also created around the beginning of the project to share updates and attract interested people.
+Epholang is built around several deliberate design decisions.
 
-The original plan was to create a compiler. However, implementing an interpreter was a more accessible starting point, so the compiler was postponed.
+### 1. One Way to Do a Thing
 
-The initial interpreter was developed with AI assistance. The language itself and its design decisions are attributed to the project author.
+A language does not need multiple overlapping features to accomplish the same task.
 
-## Design Principles
+Epholang aims to minimize unnecessary alternatives and keep its syntax and behavior consistent.
 
-The current design follows several principles documented in the project README:
+This does not mean every operation must have only one possible implementation. Rather, the language avoids adding redundant mechanisms without a clear reason.
 
-- **One way to do a thing.** Avoid unnecessary overlapping features.
-- **Explicit over short.** Readability is more important than minimizing code length.
-- **Strict, not forgiving.** Certain problems, such as type mismatches and unused variables, are treated as errors.
-- **Visible changes.** Changes to variable values should be apparent in the source code.
-- **Tradition is not an argument.** Existing conventions are not automatically accepted. For example, lists use one-based indexing.
-- **No classical OOP.** The language does not use classes, inheritance, or methods.
+### 2. Explicit Over Short
 
-These principles describe the current design direction. They do not imply that every part of the language is complete or that its design will never change.
+Epholang favors making important information visible in the source code.
 
-## Current Implementation
+For example, variable declarations require an explicit type:
 
-As of version 0.1.0, Epholang uses a tree-walking interpreter implemented in Rust.
+```epholang
+age int := 20
+name str := "Epholang"
+enabled bool := true
+```
 
-Program execution involves a static checking pass before interpretation. The checker attempts to detect problems before the program starts, while runtime checks are also retained.
+The language also distinguishes integers from floating-point numbers:
 
-The implementation distinguishes three kinds of errors:
+```epholang
+count int := 10
+ratio flt := 2.5
+```
 
-- **Syntax errors:** detected while parsing source code.
-- **Static errors:** detected before execution. All detected static errors are reported together.
-- **Runtime errors:** detected during program execution.
+Implicit mixing of `int` and `flt` is not allowed.
 
-A native compiler was part of the original plan, but it has not yet been implemented.
+When conversion is necessary, it must be requested explicitly.
 
-## Language Overview
+### 3. Strict, Not Forgiving
 
-The current implementation includes:
+Epholang treats certain problems as errors rather than warnings.
 
-- Explicit variable declarations and assignments.
-- Static type checking.
-- Functions with typed parameters and return types.
-- Conditional statements.
-- Loops.
-- Lists with one-based indexing.
-- String interpolation.
-- Built-in functions for output, list operations, length, and type inspection.
+Examples include:
 
-The language currently has the following types:
+- Type mismatches.
+- Unused variable declarations.
+- Missing return statements.
+- Invalid operations between incompatible types.
 
-- `num`
-- `str`
-- `bool`
-- `none`
-- `type`
-- `ls<T>` — lists of supported element types.
+Static checking happens before the interpreter executes the program.
 
-For a detailed explanation of syntax and behavior, see the Language Reference.
+However, not every possible error can be detected statically. Some problems, such as invalid runtime values or arithmetic overflow, are reported during execution.
 
-## Who Might Be Interested?
+### 4. Tradition Is Not an Argument
 
-Epholang may be interesting to:
+Epholang does not automatically adopt a convention simply because other languages use it.
 
-- Beginners who want to explore a small programming language.
-- Developers familiar with Go, Rust, or Python.
-- People interested in programming language implementation.
-- Developers curious about interpreters and static checking.
-- Anyone interested in experimenting with a language that makes different design choices from mainstream languages.
+For example, lists are indexed starting from **1**, rather than 0.
 
-Epholang can be explored by beginners, but it is not currently recommended as someone's only first programming language. Version 0.1.0 lacks some basic capabilities commonly expected from general-purpose languages.
+```epholang
+numbers ls<int> := list<int>{10, 20, 30}
 
-## Current Status
+Output(numbers[1])
+```
 
-Epholang is an early experimental project under active development.
+Output:
 
-The current implementation is functional, but it is incomplete. Some features are missing, and syntax or behavior may change between releases, including through breaking changes.
+```text
+10
+```
 
-Some currently missing capabilities include:
+Negative numeric literals also follow a deliberate syntax:
 
-- User input through `input()`.
+```epholang
+temperature int := (-5)
+```
+
+These choices are part of Epholang's language design rather than attempts to reproduce another programming language.
+
+### 5. No Classical Object-Oriented Programming
+
+Epholang does not use traditional object-oriented programming constructs such as:
+
+- Classes.
+- Inheritance.
+- Object methods.
+
+Instead, the language focuses on functions, explicit values, typed data, and straightforward control flow.
+
+This does not rule out other forms of abstraction in future versions.
+
+## A First Look at the Language
+
+Consider the following program:
+
+```epholang
+import "math" as math
+
+function Square(value int) int {
+    return int value * value
+}
+
+numbers ls<int> := list<int>{1, 2, 3, 4}
+
+loop number in numbers {
+    Output("#{number} squared = #{Square(number)}\n")
+}
+
+Output("Total = #{math:Sum(numbers)}\n")
+```
+
+Output:
+
+```text
+1 squared = 1
+2 squared = 4
+3 squared = 9
+4 squared = 16
+Total = 10
+```
+
+This example demonstrates several fundamental Epholang features:
+
+- Importing a built-in module.
+- Declaring a typed function.
+- Creating a typed list.
+- Iterating with `loop`.
+- Calling functions.
+- Interpolating expressions into strings.
+
+Notice that `Output()` does not automatically append a newline. The program uses `\n` explicitly.
+
+## The Type System
+
+Epholang uses explicit types to describe values and enforce rules.
+
+| Type | Description |
+| --- | --- |
+| `int` | Signed 64-bit integer (`i64`) |
+| `flt` | 64-bit floating-point number (`f64`) |
+| `str` | String |
+| `bool` | Boolean value |
+| `none` | Absence-of-value type |
+| `type` | Type values |
+| `ls<T>` | Typed list |
+
+For example:
+
+```epholang
+age int := 25
+height flt := 1.75
+name str := "Alice"
+active bool := true
+
+numbers ls<int> := list<int>{1, 2, 3}
+```
+
+Epholang does not allow implicit mixing of `int` and `flt` in arithmetic operations.
+
+Conversions can be performed using the `types` module.
+
+The language also applies strict precision rules to certain numerical operations.
+
+For instance, integer division produces a floating-point result only when that result can be represented exactly.
+
+```epholang
+Output(5 / 2)
+```
+
+Output:
+
+```text
+2.5
+```
+
+An expression such as `1 / 3` results in a runtime error because its exact mathematical quotient cannot be represented in binary64.
+
+See [[Variables and Types]] and [[Type System]] for more information.
+
+## Functions and Naming Conventions
+
+Functions use explicit parameter and return types.
+
+```epholang
+function Double(value int) int {
+    return int value * 2
+}
+
+Output(Double(21))
+```
+
+Output:
+
+```text
+42
+```
+
+Epholang follows these naming conventions:
+
+| Element | Convention | Example |
+| --- | --- | --- |
+| Functions | PascalCase | `CalculateTotal` |
+| Variables | camelCase | `totalAmount` |
+| Module aliases | camelCase | `math`, `strings` |
+| Keywords | lowercase | `function`, `loop`, `return` |
+| Built-in types | lowercase | `int`, `flt`, `str` |
+
+Naming conventions are recommendations, not restrictions enforced by the interpreter.
+
+Default function parameters are not supported.
+
+## Control Flow
+
+Epholang provides conditional statements using `if` and `otherwise`.
+
+It also supports two forms of loops.
+
+A conditional loop:
+
+```epholang
+counter int := 1
+
+loop counter < 4 {
+    Output("#{counter}\n")
+    counter = counter + 1
+}
+```
+
+A loop over a list:
+
+```epholang
+names ls<str> := list<str>{"Alice", "Bob"}
+
+loop name in names {
+    Output("Hello, #{name}!\n")
+}
+```
+
+In version 0.2.0, the previous `cycle` keyword was replaced with `loop`.
+
+See [[Control Flow]] for a detailed explanation.
+
+## Standard Library
+
+Epholang provides built-in functions and three standard modules.
+
+### Built-in Functions
+
+Core functions include:
+
+- `Output()` — console output.
+- `Input()` — console input.
+- `Length()` — string or list length.
+- `Includes()` — substring or list membership checks.
+- `Insert()` — insert an element into a list.
+- `Remove()` — remove an element from a list.
+- `TypeOf()` — inspect the type of a value.
+
+### Standard Modules
+
+| Module | Purpose |
+| --- | --- |
+| `strings` | String manipulation and text operations |
+| `math` | Mathematical operations and random integers |
+| `types` | Explicit type conversions and convertibility checks |
+
+Modules are imported explicitly:
+
+```epholang
+import "math" as math
+
+Output(math:SquareRoot(81.0))
+```
+
+Output:
+
+```text
+9
+```
+
+Module functions use the syntax `alias:Function(...)`.
+
+See [[Built-in Functions]], [[Strings Module]], [[Math Module]], and [[Types Module]] for the complete references.
+
+## How Epholang Works
+
+Epholang processes programs through several stages.
+
+**1. Lexical analysis**
+
+The lexer reads source code and produces tokens.
+
+**2. Parsing**
+
+The parser transforms tokens into an abstract syntax tree (AST).
+
+**3. Static checking**
+
+The program is analyzed for type errors and violations of language rules.
+
+**4. Interpretation**
+
+If the earlier stages succeed, the interpreter executes the program by evaluating its syntax tree.
+
+Errors are categorized according to the stage at which they occur.
+
+| Category | Description |
+| --- | --- |
+| Syntax error | Invalid source syntax |
+| Static error | A violation detected before execution |
+| Runtime error | A problem encountered while executing |
+
+For a deeper explanation, see [[Architecture]] and [[Static Checking]].
+
+## What Epholang Is Not
+
+Epholang is an experimental language, and some capabilities are intentionally absent or not yet implemented.
+
+Currently, it does not support:
+
+- Classical object-oriented programming.
 - Union types.
 - Nested lists.
+- User-defined modules.
+- Custom types.
 - Error handling as values.
 - Native compilation.
 
-These and other possible improvements are tracked in the project roadmap. Planned features should not be considered implemented until they are actually available in a release.
+Some of these features may be considered in future development.
 
-## Project Resources
+The language is not intended to reproduce the feature set of Rust, Python, JavaScript, or other established languages.
+
+Its purpose is to explore its own design principles and tradeoffs.
+
+## Getting Started
+
+Ready to try Epholang?
+
+Start with these pages:
+
+1. [[Installation]] — download or build Epholang.
+2. [[Hello World]] — write and run your first program.
+3. [[Syntax Overview]] — understand the basic syntax.
+4. [[Variables and Types]] — learn how data is represented.
+5. [[Functions]] — create reusable code.
+
+You can also explore the [example programs](https://github.com/ItsMeQuote/epholang/tree/main/examples).
+
+## Project and Development
+
+Epholang is designed by [ItsMeQuote](https://github.com/ItsMeQuote).
+
+Its implementation was developed with AI assistance. The language's syntax, semantics, and design decisions originate from its creator.
+
+Epholang is open source and distributed under the MIT License.
 
 - [GitHub Repository](https://github.com/ItsMeQuote/epholang)
-- [README](https://github.com/ItsMeQuote/epholang/blob/main/README.md)
-- [Examples](https://github.com/ItsMeQuote/epholang/tree/main/examples)
-- [Roadmap](https://github.com/ItsMeQuote/epholang/blob/main/ROADMAP.md)
 - [Releases](https://github.com/ItsMeQuote/epholang/releases)
-- [VS Code Extension](https://github.com/ItsMeQuote/epholang/tree/main/editors/vscode)
+- [Issue Tracker](https://github.com/ItsMeQuote/epholang/issues)
+- [Roadmap](https://github.com/ItsMeQuote/epholang/blob/main/ROADMAP.md)
+- [Changelog](https://github.com/ItsMeQuote/epholang/blob/main/CHANGELOG.md)
+- [Telegram Community](https://t.me/epholang)
 
-## Where to Go Next?
+---
 
-If you are new to Epholang, the recommended reading order is:
-
-1. [[Installation]]
-2. [[Quick Start]]
-3. [[Language Overview]]
-4. [[Language Reference]]
-
-If you are interested in how Epholang works internally, see the Interpreter Architecture page.
+**Next step: [[Installation]]**
