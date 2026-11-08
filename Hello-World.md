@@ -13,7 +13,7 @@ The `.epho` extension is used for Epholang source files.
 Open `hello.epho` in your preferred text editor and add the following code:
 
 ```epholang
-output("Hello, World!\n")
+Output("Hello, World!\n")
 ```
 
 That's it. This is a complete Epholang program.
@@ -22,12 +22,14 @@ That's it. This is a complete Epholang program.
 
 Let's break down the statement:
 
-- `output` is a built-in function that writes a value to the output.
+- `Output()` is a built-in function that writes a value to the console.
 - `(` and `)` enclose the function argument.
 - `"Hello, World!\n"` is a string.
   - `\n` represents a newline character.
 
-One important detail: `output()` does not automatically append a newline. If you want the next output to appear on a new line, include `\n` explicitly.
+One important detail: `Output()` does not automatically append a newline. If you want the next output to appear on a new line, include `\n` explicitly.
+
+Epholang 0.2.0 uses PascalCase for built-in function names.
 
 ## 4. Run the Program
 
@@ -51,21 +53,24 @@ Hello, World!
 
 When Epholang executes a program, it performs several stages:
 
-1. The source file is read and processed.
-2. The code is parsed.
-3. Static checking is performed before execution.
-4. If static checking succeeds, the interpreter executes the program.
+1. The source file is read.
+2. The code is tokenized by the lexer.
+3. The tokens are parsed into a syntax tree.
+4. Static checking is performed before execution.
+5. If static checking succeeds, the interpreter executes the program.
 
-If static errors are detected, they are reported before the program starts executing.
+If syntax or static errors are detected, they are reported before the program starts executing.
+
+Runtime errors are reported if a problem occurs during execution.
 
 ## 6. Try Changing the Program
 
 You can experiment with multiple output statements:
 
 ```epholang
-output("Hello!\n")
-output("Welcome to Epholang.\n")
-output("This is my first program.\n")
+Output("Hello!\n")
+Output("Welcome to Epholang.\n")
+Output("This is my first program.\n")
 ```
 
 Expected output:
@@ -82,9 +87,12 @@ Notice that each call explicitly includes `\n`.
 
 The repository contains additional example programs:
 
-- [Functions](https://github.com/ItsMeQuote/epholang/blob/main/examples/functions.epho)
-- [Lists](https://github.com/ItsMeQuote/epholang/blob/main/examples/lists.epho)
-- [Loops](https://github.com/ItsMeQuote/epholang/blob/main/examples/loops.epho)
+- [Functions](https://github.com/ItsMeQuote/epholang/blob/main/examples/02_functions.epho)
+- [Loops](https://github.com/ItsMeQuote/epholang/blob/main/examples/03_loops.epho)
+- [Lists](https://github.com/ItsMeQuote/epholang/blob/main/examples/04_lists.epho)
+- [Strings](https://github.com/ItsMeQuote/epholang/blob/main/examples/05_strings.epho)
+- [Math](https://github.com/ItsMeQuote/epholang/blob/main/examples/06_math.epho)
+- [Types](https://github.com/ItsMeQuote/epholang/blob/main/examples/07_types.epho)
 
 You can also explore the other CLI commands:
 
@@ -104,6 +112,6 @@ For more information, see [[CLI Reference]].
 
 Now that you have successfully run your first Epholang program, continue with:
 
-- [[Language Overview]]
+- [[Syntax Overview]]
 - [[Variables and Types]]
 - [[Functions]]
