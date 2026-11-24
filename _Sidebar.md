@@ -1,14 +1,27 @@
 # Epholang 0.3 Beta
 
-- [[Home]]
-- [[Introduction]]
-- [[Installation]]
-- [[Hello World]]
-- [[Syntax Overview]]
-- [[Variables and Types]]
-- [[Functions]]
-- [[Standard Library]]
-- [[CLI Reference]]
-- [[Migration to 0.3]]
-- [[Project Structure]]
-- [[0.2 Syntax Reference|Syntax Overview 0.2]]
+[Home](Home) · [Handbook](Handbook) · [Roadmap](Roadmap)
+
+### Getting started
+
+- [Introduction](Introduction)
+- [Installation](Installation)
+- [First program](Hello-World)
+- [Migration from 0.2](Migration-to-0.3)
+
+### Writing programs
+
+- [Language reference](Syntax-Overview)
+- [Types and scope](Variables-and-Types)
+- [Functions and results](Functions)
+- [Control flow](Control-Flow)
+- [Lists and Unicode text](Collections-and-Text)
+- [Standard library](Standard-Library)
+- [Library recipes](Library-Recipes)
+
+### Tools and internals
+
+- [Diagnostics](Diagnostics)
+- [CLI and VS Code](CLI-Reference)
+- [Project structure](Project-Structure)
+- [Archived 0.2 syntax](Syntax-Overview-0.2)
