@@ -5,6 +5,7 @@ Epholang is an experimental, statically checked language with explicit types, ta
 | Start here | What it covers |
 | --- | --- |
 | [Installation](Installation) | Select an archive, verify SHA-256, install the executable and build the tagged source |
+| [Beta guide in Russian](Guide.ru) | Installation, language basics, CLI and a reading guide for Russian speakers |
 | [Tutorial](Hello-World) | Write a first program, work with a typed list and validate input |
 | [Language reference](Syntax-Overview) | Source structure, types, operators, lists, strings, functions and control flow |
 | [Standard library](Standard-Library) | Built-in functions and the strings, math and types modules |

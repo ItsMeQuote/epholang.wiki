@@ -5,6 +5,7 @@
 ### Getting started
 
 - [Introduction](Introduction)
+- [Beta guide in Russian](Guide.ru)
 - [Installation](Installation)
 - [First program](Hello-World)
 - [Migration from 0.2](Migration-to-0.3)

@@ -9,9 +9,10 @@ The [Epholang repository](https://github.com/ItsMeQuote/epholang) contains the l
 | tests/cli.rs | End-to-end CLI behavior |
 | examples/ | Runnable teaching programs also shown on the website |
 | editors/vscode/ | Themeable grammar, snippets and EphoFMT provider |
-| docs/ | Guides and reference for the current release |
 | website/ | English and Russian Astro site, asset snapshot, and Playwright tests |
 | .github/workflows/ | CI, Pages, and release candidate packaging |
+
+Language documentation lives in this [Wiki handbook](Handbook). The [Russian guide](Guide.ru) covers installation, core syntax and the CLI.
 
 The CLI passes source through lexical analysis and parsing first. The checker uses the AST to enforce declarations, types, return paths and result use. After successful checking, the interpreter executes statements and evaluates expressions. EphoFMT uses the same token and parser rules to validate syntax before rendering.
 
