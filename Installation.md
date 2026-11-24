@@ -4,12 +4,12 @@ Choose a published version from [GitHub Releases](https://github.com/ItsMeQuote/
 
 The 0.3 packaging targets Windows and macOS on x86-64 and ARM64. Linux builds use glibc or static musl. Choose glibc for Debian/Ubuntu/Fedora or musl for Alpine. Verify downloads against the accompanying SHA256SUMS, extract the archive, and add its directory to PATH.
 
-To build the first beta candidate from source:
+To build the verified 0.3.0 Beta source:
 
 ```sh
 git clone https://github.com/ItsMeQuote/epholang.git
 cd epholang
-git checkout 0.3.0-rc.1
+git checkout 0.3.0
 cargo build --release --locked
 ```
 
