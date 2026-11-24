@@ -1,3 +1,5 @@
+**0.3 Beta:** [Migration](Migration-to-0.3) · [Syntax](Syntax-Overview) · [Installation](Installation) · [CLI](CLI-Reference). The material below describes 0.2.
+
 This page describes the organization of the Epholang repository and explains the purpose of its main directories and files.
 
 ## Repository Overview

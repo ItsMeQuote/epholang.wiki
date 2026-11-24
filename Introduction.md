@@ -1,3 +1,5 @@
+**0.3 Beta:** [Migration](Migration-to-0.3) · [Syntax](Syntax-Overview) · [Installation](Installation) · [CLI](CLI-Reference). The material below describes 0.2.
+
 Welcome to **Epholang**, an experimental programming language designed around three core principles: **explicitness, readability, and strict static checking**.
 
 Epholang explores a simple idea: what if a programming language prioritized clear rules, predictable behavior, and explicit decisions over convenience and established conventions?

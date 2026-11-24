@@ -1,3 +1,5 @@
+**0.3 Beta:** [Migration](Migration-to-0.3) · [Syntax](Syntax-Overview) · [Installation](Installation) · [CLI](CLI-Reference). The material below describes 0.2.
+
 Welcome to the official documentation of **Epholang** — an experimental programming language built around **explicitness, readability, and strict static checking**.
 
 Epholang takes a different approach to several familiar programming language conventions. It favors clear rules, explicit types, and predictable behavior over unnecessary complexity.

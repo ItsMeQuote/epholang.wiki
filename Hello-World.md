@@ -1,3 +1,5 @@
+**0.3 Beta:** [Migration](Migration-to-0.3) · [Syntax](Syntax-Overview) · [Installation](Installation) · [CLI](CLI-Reference). The material below describes 0.2.
+
 This guide walks you through writing and running your first Epholang program.
 
 You will create a source file, write a simple output statement, and execute it using the Epholang interpreter.
