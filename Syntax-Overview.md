@@ -51,7 +51,7 @@ int | str / str
 | Additive | `+`, `-` |
 | Comparison | `<`, `>`, `==`, `!=` |
 | Logical AND | `&&` |
-| Logical OR | `||` |
+| Logical OR | `\|\|` |
 
 Arithmetic uses matching numeric types. Use `types:Convert` to change types explicitly. Integer division returns a float if the quotient is exactly representable. Thus `5 / 2` produces 2.5, while `1 / 3` raises a runtime error. Division by zero and arithmetic overflow raise runtime errors. Use `<` and `>` for ordering. Power is right associative. Boolean operators short-circuit, so `false && Expression()` never evaluates the right operand.
 
