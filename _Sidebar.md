@@ -1,11 +1,14 @@
 # Epholang 0.3 Beta
 
 - [[Home]]
-- [[Migration to 0.3]]
+- [[Introduction]]
 - [[Installation]]
 - [[Hello World]]
 - [[Syntax Overview]]
 - [[Variables and Types]]
 - [[Functions]]
+- [[Standard Library]]
 - [[CLI Reference]]
-- [[Navigation 0.2]]
+- [[Migration to 0.3]]
+- [[Project Structure]]
+- [[0.2 Syntax Reference|Syntax Overview 0.2]]

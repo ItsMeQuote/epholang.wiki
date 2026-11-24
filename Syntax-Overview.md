@@ -1,48 +1,116 @@
-# Epholang 0.3 syntax
+# Epholang 0.3 language reference
 
+This reference describes Epholang 0.3.0 Beta. Start with the [tutorial](Hello-World) for a complete program or the [migration guide](Migration-to-0.3) for changes from 0.2.
 
-| Feature     | Example / rule                                                           |
-| ----------- | ------------------------------------------------------------------------ |
-| Numbers     | `int` (`i64`) and `flt` (`f64`); no implicit mixing                      |
-| Other types | `str`, `bool`, `none`, and type values (`type`)                          |
-| Lists       | `ls<int>`, `ls<flt>`, `ls<str>`, `ls<bool>`, `ls<none>` — one level deep |
-| Variables   | `int age := 20` and `age = 21`                                           |
-| Functions   | `function Square(int x) -> int:`                        |
-| Conditions  | `if …: / else if …: / else:`                          |
-| Loops       | `loop condition:` or `loop item in items:`                         |
-| Strings     | `Output("Hello, #{name}!\n")`                                            |
-| Comments    | `/* block comments /* can nest */ */`                                    |
+## Source, blocks and names
 
-**Blocks** start on the line after a header ending in `:`. Use one tab per nesting level. Blank lines and comment-only lines do not set a level. Code after the closing delimiter of a multiline comment on the same line inherits the indentation from the comment’s opening line. Use tabs on continuation lines inside calls, indexes and lists. EphoFMT preserves multiline lists and adds a trailing comma after their last element.
+Save UTF-8 source in a file ending in `.epho`. A block starts after a header ending in a colon and a newline. Indent each nested level with one literal tab. A block must contain a statement. Dedent to the enclosing level to end the block. Blank lines and comment-only lines do not change the block depth. Semicolons can separate simple statements on the same line. EphoFMT expands them onto separate lines.
 
-**Strings** support nested interpolation, such as `"Result: #{strings:Repeat("Hi #{name}", 2)}"`. Keep each interpolation on one physical line. Escapes such as `\n` and `\"` are still available in string text.
+Block comments use `/* ... */` and may nest. Identifiers are case-sensitive and use ASCII letters, digits and underscores. They start with a letter or underscore. A lone underscore is reserved for discard. PascalCase for functions and camelCase for variables and module aliases are conventions.
 
-**Functions** are declared at the top level before use. Each parameter has an explicit type. Default arguments and recursion are forbidden. In a function declared with `-> T`, every path must return a value with a typed `return T expression`. The marker `-|` is valid only in a function header. Such a function finishes at the end of its body and forbids every form of `return`.
+Program execution starts at the top level. Imports go first. Declare functions and variables before their first reference. A reference to an identifier with a leading underscore, such as `_count`, is still required for the declaration to pass static checking.
+
+## Values and declarations
+
+| Type | Example | Purpose |
+| --- | --- | --- |
+| `int` | `42` | Signed 64-bit integer |
+| `flt` | `2.5` | Finite 64-bit floating-point number |
+| `str` | `"Epholang"` | Unicode text |
+| `bool` | `true` | Boolean |
+| `none` | `null` | The null value |
+| `ls<T>` | `list<int>{1, 2}` | One-level list |
+| `type` | `int` in an expression | A type value used by introspection and conversion |
+
+Put the declared type before the name. Use `:=` for initialization and `=` for later assignment. A union such as `int | str` accepts any of its members. The declared type stays the same when the current value changes. `type` values can be passed to the built-in type operations and printed directly.
 
 ```epholang
-function Display(str message) -|:
-	Output(message)
+import "types" as types
 
-function Find() -> none:
-	return none null
-
-Display("Ready\n")
-none result := Find()
-Output(result)
-_ = Find()
+int | str item := 42
+Output("#{types:DeclaredTypeOf(item)} / #{types:CurrentTypeOf(item)}\n")
+item = "answer"
+Output("#{types:DeclaredTypeOf(item)} / #{types:CurrentTypeOf(item)}\n")
 ```
 
-Here `Find()` returns the value `null` of type `none`. You can store, print, or explicitly discard it. `Display()` and `Output()` produce no value. Call them as statements. Assigning their result, passing it as an argument, or writing `_ = Display("Ready")` is a static error.
+Expected output
 
-**Using results.** Every expression that produces a value must use it in context. For example, standalone `42`, `result`, and `Length("abc") + 1` are errors. Use `_ = expression` to evaluate an expression once for its effects and discard its value. Errors propagate normally. A single `_` is valid only on the left of this statement. It creates no binding. Both `_ := value` and `result = _` are errors. Epholang has no operation to delete declarations through `_`. Names such as `_item` follow the ordinary identifier rules.
+```text
+int | str / int
+int | str / str
+```
 
-**Union types** use `|`. For example, `int | str` allows an integer or a string and `ls<int | str>` allows both types as list elements.
+## Expressions and operators
 
-**Lists** start at index **1** and require an `int` index. `Insert` and `Remove` return new lists.
+| Precedence, high to low | Operations |
+| --- | --- |
+| Primary and postfix | Literals, parentheses, calls and indexing |
+| Unary | `!value` for Boolean negation, `(-value)` for numeric negation |
+| Power | `^` |
+| Multiplicative | `*`, `/`, `%` |
+| Additive | `+`, `-` |
+| Comparison | `<`, `>`, `==`, `!=` |
+| Logical AND | `&&` |
+| Logical OR | `||` |
 
-**Input and output** do not add a newline automatically. Use `\n` explicitly.
+Arithmetic uses matching numeric types. Use `types:Convert` to change types explicitly. Integer division returns a float if the quotient is exactly representable. Thus `5 / 2` produces 2.5, while `1 / 3` raises a runtime error. Division by zero and arithmetic overflow raise runtime errors. Use `<` and `>` for ordering. Power is right associative. Boolean operators short-circuit, so `false && Expression()` never evaluates the right operand.
 
-**Arithmetic** distinguishes `int` and `flt`. An `int / int` expression returns `flt` only when its mathematical quotient is exactly representable in binary64 (`5 / 2` works; `1 / 3` raises a runtime error). Integer overflow is an error, and mixed numeric operations require explicit conversion.
+## Lists and strings
 
+Use `ls<T>` in declarations and `list<T>{...}` in expressions. Lists may have union element types, such as `ls<int | str>`. Read or replace a list element by its one-based `int` index. Indices must be within bounds. An `Insert` index can also be one past the end. `Insert` and `Remove` return updated lists, so assign their results if you want the variable to hold the updated list.
 
-[Syntax in 0.2](Syntax-Overview-0.2)
+Strings can also be read with one-based indexing. It returns one Unicode scalar value as a string. A displayed character may comprise several scalar values. String positions are read-only.
+
+Interpolation uses `#{expression}` inside double quotes. It can contain quoted strings and nested interpolation. Keep each interpolated expression on one physical line. Use `\n` for a newline, `\t` for a tab and `\"` for a quote inside string text.
+
+```epholang
+import "strings" as strings
+
+ls<str> names := list<str>{"Ada", "Lin"}
+names = Insert(names, 3, "Grace")
+names[2] = "Linus"
+Output("#{strings:ToUpperCase("#{names[2]}")}\n")
+Output("café"[4])
+```
+
+## Functions and results
+
+Define functions at the top level with typed parameters. A function can call another user function that was declared earlier. Default arguments, direct recursion and indirect recursion are rejected.
+
+Use `-> T` for a function returning a value. Every path must execute a typed `return T expression`. A function declared `-> none` still returns a value, such as `return none null`. Use `-|` for a procedure that finishes at the end of its body. It produces no value and rejects every form of `return`.
+
+Consume a value through a declaration, assignment, argument, condition, return or another expression. If you only want its effects, write `_ = expression`. The right side executes once and any runtime error propagates. The discard creates no binding. A standalone literal, variable reference, arithmetic expression or value-returning call raises a static error.
+
+```epholang
+function Report() -> none:
+	Output("Reported\n")
+	return none null
+
+function Finish() -|:
+	Output("Done\n")
+
+none result := Report()
+Output("#{result}\n")
+_ = Report()
+Finish()
+```
+
+Here `Report()` produces `null` each time and writes a message. `Finish()` is already a complete statement, just like `Output(...)`.
+
+## Control flow
+
+Conditions must have type `bool`. Use `if`, optional `else if` branches and an optional `else`. A condition loop evaluates its condition before each iteration. A list loop visits the elements in order. `skip` advances the nearest enclosing loop and `break` exits it.
+
+```epholang
+ls<int> values := list<int>{1, 2, 3, 4}
+loop value in values:
+	if value == 2:
+		skip
+	else if value > 3:
+		break
+	Output("#{value}\n")
+```
+
+## Diagnostics
+
+Use `epholang check file.epho` to catch errors before execution. Lexical and syntax errors include malformed literals, operators and indentation. Static errors include type mismatches, unused symbols, missing returns and discarded values without `_ =`. Runtime errors depend on execution and values, such as an out-of-bounds index computed from input or a failed conversion. The diagnostic shows the file and source position. For editor and formatter behavior, see [CLI and VS Code](CLI-Reference).

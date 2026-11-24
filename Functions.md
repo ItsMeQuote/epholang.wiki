@@ -1,20 +1,25 @@
-# Functions in 0.3
+# Functions and results in Epholang 0.3
 
-Functions are declared at the top level before use. Each parameter has an explicit type. Default arguments and recursion are forbidden. In a function declared with `-> T`, every path must return a value with a typed `return T expression`. The marker `-|` is valid only in a function header. Such a function finishes at the end of its body and forbids every form of `return`.
+Define functions at the top level with typed parameters. A function can call another user function that was declared earlier. Default arguments, direct recursion and indirect recursion are rejected.
+
+Use `-> T` for a function returning a value. Every path must execute a typed `return T expression`. A function declared `-> none` still returns a value, such as `return none null`. Use `-|` for a procedure that finishes at the end of its body. It produces no value and rejects every form of `return`.
+
+Consume a value through a declaration, assignment, argument, condition, return or another expression. If you only want its effects, write `_ = expression`. The right side executes once and any runtime error propagates. The discard creates no binding. A standalone literal, variable reference, arithmetic expression or value-returning call raises a static error.
 
 ```epholang
-function Display(str message) -|:
-	Output(message)
-
-function Find() -> none:
+function Report() -> none:
+	Output("Reported\n")
 	return none null
 
-Display("Ready\n")
-none result := Find()
-Output(result)
-_ = Find()
+function Finish() -|:
+	Output("Done\n")
+
+none result := Report()
+Output("#{result}\n")
+_ = Report()
+Finish()
 ```
 
-Here `Find()` returns the value `null` of type `none`. You can store, print, or explicitly discard it. `Display()` and `Output()` produce no value. Call them as statements. Assigning their result, passing it as an argument, or writing `_ = Display("Ready")` is a static error.
+Here `Report()` produces `null` each time and writes a message. `Finish()` is already a complete statement, just like `Output(...)`.
 
-**Using results.** Every expression that produces a value must use it in context. For example, standalone `42`, `result`, and `Length("abc") + 1` are errors. Use `_ = expression` to evaluate an expression once for its effects and discard its value. Errors propagate normally. A single `_` is valid only on the left of this statement. It creates no binding. Both `_ := value` and `result = _` are errors. Epholang has no operation to delete declarations through `_`. Names such as `_item` follow the ordinary identifier rules.
+See the [complete language reference](Syntax-Overview) for related syntax and diagnostic rules.
